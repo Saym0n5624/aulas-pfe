@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogo da Adivinhação</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <!-- eu acrescentei o plugin do vlibras (sei que não tem nenhum surdo, ou alguém que não saiba ler msm, mas achei legal) -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+
+  <header class="logo-area">
+    <img src="./img/creation-removebg-preview.png" alt="Logo das mãos" class="logo-maos">
+ 
+    <!--aqui eu coloquei o nome da página-->
+    <h1 class="nome-jogo">Jogo da Adivinhação</h1>
+  </header>
+
+  <!-- aqui começa o jogo (pra alguns, o momento de ódio kkkk) -->
+  <main class="caixa">
+    <h2>Adivinhe o Número</h2>
+
+    <p>Digite um número entre 1 e 100:</p>
+
+    <input type="number" id="chute" placeholder="Seu chute">
+
+    <!-- aqui tem o botão de chute, que tem uma animação bem legal (eu peguei do site do uiverse)-->
+    <button class="button" id="btnChutar">
+      <p class="button__text">
+        <span style="--index: 0;">C</span>
+        <span style="--index: 1;">H</span>
+        <span style="--index: 2;">U</span>
+        <span style="--index: 3;">T</span>
+        <span style="--index: 4;">A</span>
+        <span style="--index: 5;">R</span>
+        <span style="--index: 6;"> </span>
+        <span style="--index: 7;">A</span>
+        <span style="--index: 8;">G</span>
+        <span style="--index: 9;">O</span>
+        <span style="--index: 10;">R</span>
+        <span style="--index: 11;">A</span>
+      </p>
+
+      <!-- aqui tem a parte da animação do botão (achei mto incrível) -->
+      <div class="button__circle">
+        <span class="button__icon">➜</span>
+        <span class="button__icon button__icon--copy">➜</span>
+      </div>
+    </button>
+
+    <button class="botao-reiniciar" id="btnReiniciar">Reiniciar</button>
+
+    <p id="mensagem">Tente adivinhar o número secreto!</p>
+
+    <p>Tentativas: <span id="tentativas">0</span></p>
+
+    <a class="link-voltar" href="index.html">Voltar para o início</a>
+  </main>
+
+  <!-- aqui fica o mp3 do jogo -->
+  <!-- ele vai começar a tocar quando o você clicar em qualquer lugar da página -->
+  <audio id="musicaFundo" loop>
+    <source src="./assets/Moonlight Sonata 3rd Movement (Beethoven) _ EPIC ORCHESTRAL VERSION.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>
